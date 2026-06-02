@@ -1,0 +1,15 @@
+ [Unit]
+Description=Health Monitor Daemon
+Wants=syslog.target
+After=syslog.target
+
+[Service]
+Type=simple
+User=healthd
+Group=healthd
+ExecStart=/usr/sbin/healthd
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
